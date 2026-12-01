@@ -2,7 +2,7 @@
 
 [![Live](https://github.com/stxapp/stx-typescript-demo/actions/workflows/live.yml/badge.svg)](https://github.com/stxapp/stx-typescript-demo/actions/workflows/live.yml) [![CI](https://github.com/stxapp/stx-typescript-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/stxapp/stx-typescript-demo/actions/workflows/ci.yml)
 
-Small, commented scripts that list markets, place and cancel an order (plain, post-only or fill-or-kill), stream live prices and your account, buy and cash out a combo, quote combos as a maker, and read your portfolio on the [STX](https://stxapp.io) exchange, using the [`@stxapp/stx-typescript`](https://www.npmjs.com/package/@stxapp/stx-typescript) SDK.
+Small, commented scripts that list markets, place and cancel an order (plain, post-only or fill-or-kill), stream live prices and your account, buy and cash out a combo, quote combos as a maker, read your portfolio, and create spread and player-prop markets as an app on the [STX](https://stxapp.io) exchange, using the [`@stxapp/stx-typescript`](https://www.npmjs.com/package/@stxapp/stx-typescript) SDK.
 
 ## Before you start
 
@@ -240,6 +240,16 @@ Recent fills: 5
 ```
 
 `positions()` also returns markets you have traded out of, with a position of `0.00`; the script leaves those out. `npm run live` shows the same balance and positions as they change.
+
+### Create spread and player-prop markets
+
+`npm run create-markets` creates markets as your app rather than with an API key: it needs an app (OAuth client) that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. See [Creating markets](https://docs.stxapp.io/apps/creating-markets/). Set `STX_CLIENT_ID` and `STX_CLIENT_SECRET` (and `STX_REGION`, `STX_ENV` for an exchange other than US demo). It picks the next NBA game with a published roster and sends a dry run of the home team's full-game, 1st half and 1st quarter spreads, a player points line and a whole-number spread; `npm run create-markets -- --create` then creates the ones that passed and sends them again. Code: [`examples/create_markets.ts`](examples/create_markets.ts).
+
+```text
+SAMPLE_OUTPUT
+```
+
+A spread's line is the home team's: `-6.5` means it wins by 7 or more. A whole number such as `-6` can push, so it is rejected with `invalid_line`. The Live workflow does not run this script, since it needs an allow-listed app.
 
 ## Tests
 
