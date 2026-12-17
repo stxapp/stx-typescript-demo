@@ -46,7 +46,7 @@ jobs:
             prefix: ONTARIO_DEMO
             region: ontario
             env: demo
-            fill_modes: ignored
+            fill_modes: "on"
     name: live (${{ matrix.name }})
     env:
       STX_REGION: ${{ matrix.region }}
